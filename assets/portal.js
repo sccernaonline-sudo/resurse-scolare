@@ -20,16 +20,19 @@ const MATERII = [
   { nume: "Educație fizică și sport", folder: "ed-fizica-sport", icon: "🏃", culoare: "#ffe3cf",
     descriere: "Probe, reguli de joc, jocuri de mișcare și teste de cunoștințe.", clase: [],
     sectiuni: [["modul-1", "Modulul I"], ["modul-2", "Modulul II"], ["modul-3", "Modulul III"], ["modul-4", "Modulul IV"], ["modul-5", "Modulul V"]] },
+	
   { nume: "Informatică și TIC", folder: "informatica-tic", icon: "💻", culoare: "#dbe8ff",
     descriere: "Noțiuni de bază, algoritmi și siguranța pe internet.", clase: [5, 6, 7, 8] },
+	
   { nume: "Educație tehnologică", folder: "ed-tehnologica", icon: "🛠️", culoare: "#fff1c2",
     descriere: "Materiale, energie, proiecte și aplicații practice.", clase: [5, 6, 7, 8] },
+	
   { nume: "Educație plastică", folder: "ed-plastica", icon: "🎨", culoare: "#ffd9e6",
     descriere: "Elemente de limbaj plastic, culori și tehnici de lucru.", clase: [5] },
   
   { nume: "Educație prin șah", folder: "sah", icon: "♟️", culoare: "#e4e0f5",
   descriere: "Piesele, mutările, regulile și primele combinații.", clase: [],
-  sectiuni: [["piesele", "Piesele și mutările"], ["reguli", "Reguli de joc"], ["teste", "Teste"]] },
+  sectiuni: [["Initiere", "Initiere in SAH"],["piesele", "Piesele și mutările"], ["reguli", "Reguli de joc"], ["teste", "Teste"]] },
 ];
 /* ---------- până aici ---------- */
 
