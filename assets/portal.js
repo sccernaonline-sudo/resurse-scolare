@@ -19,7 +19,13 @@ const PORTAL = {
 const MATERII = [
   { nume: "Educație fizică și sport", folder: "ed-fizica-sport", icon: "🏃", culoare: "#ffe3cf",
     descriere: "Probe, reguli de joc, jocuri de mișcare și teste de cunoștințe.", clase: [],
-    sectiuni: [["modul-1", "Modulul I"], ["modul-2", "Modulul II"], ["modul-3", "Modulul III"], ["modul-4", "Modulul IV"], ["modul-5", "Modulul V"]] },
+    sectiuni: [
+      ["modul-1", "Modulul I"], 
+      ["modul-2", "Modulul II"], 
+      ["modul-3", "Modulul III"], 
+      ["modul-4", "Modulul IV"], 
+      ["modul-5", "Modulul V"]
+    ] },
 	
   { nume: "Informatică și TIC", folder: "informatica-tic", icon: "💻", culoare: "#dbe8ff",
     descriere: "Noțiuni de bază, algoritmi și siguranța pe internet.", clase: [5, 6, 7, 8] },
@@ -32,7 +38,12 @@ const MATERII = [
   
   { nume: "Educație prin șah", folder: "sah", icon: "♟️", culoare: "#e4e0f5",
   descriere: "Piesele, mutările, regulile și primele combinații.", clase: [],
-  sectiuni: [["initiere", "Inițiere în șah"],/* ["piesele", "Piesele și mutările"], ["reguli", "Reguli de joc"], ["teste", "Teste"]*/ ]  },  
+  sectiuni: [
+    ["initiere", "Inițiere în șah"],
+    // ["piesele", "Piesele și mutările"], 
+    // ["reguli", "Reguli de joc"], 
+    // ["teste", "Teste"]  
+  ]  },  
 ];
 /* ---------- până aici ---------- */
 
