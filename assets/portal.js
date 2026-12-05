@@ -32,7 +32,7 @@ const MATERII = [
   
   { nume: "Educație prin șah", folder: "sah", icon: "♟️", culoare: "#e4e0f5",
   descriere: "Piesele, mutările, regulile și primele combinații.", clase: [],
-  sectiuni: [["initiere", "Inițiere în șah"],["piesele", "Piesele și mutările"], ["reguli", "Reguli de joc"], ["teste", "Teste"]] },
+  sectiuni: [["initiere", "Inițiere în șah"],/* ["piesele", "Piesele și mutările"], ["reguli", "Reguli de joc"], ["teste", "Teste"]*/ ]  },  
 ];
 /* ---------- până aici ---------- */
 
