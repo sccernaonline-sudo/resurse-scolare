@@ -11,10 +11,15 @@ const PORTAL = {
   owner: "sccernaonline-sudo",
   repo: "resurse-scolare"
 };
-/* folder = numele folderului din repo · clase = secțiunile afișate mereu (și cele goale, închise) */
+/* folder    = numele folderului din repo
+   clase     = secțiunile pe clase afișate mereu (și cele goale, închise); [] = fără secțiuni pe clase
+   sectiuni  = secțiuni cu nume ales de tine: [subfolder, „Numele afișat”], în ordinea dorită
+               ex. ["modul-1", "Modulul I"] → materialele din ed-fizica-sport/modul-1/
+   Orice alt subfolder apare și el ca secțiune, cu numele folderului. */
 const MATERII = [
   { nume: "Educație fizică și sport", folder: "ed-fizica-sport", icon: "🏃", culoare: "#ffe3cf",
-    descriere: "Probe, reguli de joc, jocuri de mișcare și teste de cunoștințe.", clase: [5, 6, 7, 8] },
+    descriere: "Probe, reguli de joc, jocuri de mișcare și teste de cunoștințe.", clase: [],
+    sectiuni: [["modul-1", "Modulul I"], ["modul-2", "Modulul II"], ["modul-3", "Modulul III"], ["modul-4", "Modulul IV"], ["modul-5", "Modulul V"]] },
   { nume: "Informatică și TIC", folder: "informatica-tic", icon: "💻", culoare: "#dbe8ff",
     descriere: "Noțiuni de bază, algoritmi și siguranța pe internet.", clase: [5, 6, 7, 8] },
   { nume: "Educație tehnologică", folder: "ed-tehnologica", icon: "🛠️", culoare: "#fff1c2",
@@ -67,7 +72,7 @@ async function loadTree() {
    folder/lectie.html                                                    → „alte materiale”
    index.html-urile goale ale folderelor nu sunt materiale */
 function materialsOf(files, folder) {
-  const out = { byClass: {}, other: [] };
+  const out = { byClass: {}, byFolder: {}, other: [] };
   const pre = folder + "/";
   files.forEach(f => {
     if (!f.path.startsWith(pre) || f.size < 20) return;
@@ -77,13 +82,18 @@ function materialsOf(files, folder) {
       const inner = rest.slice(1);
       const ok = (inner.length === 1 && !/^index\.html?$/i.test(inner[0])) || (inner.length === 2 && /^index\.html?$/i.test(inner[1]));
       if (ok) (out.byClass[+m[1]] = out.byClass[+m[1]] || []).push(f);
+    } else if (rest.length === 1) {
+      if (!/^index\.html?$/i.test(rest[0])) out.other.push(f);
     } else {
-      const ok = (rest.length === 1 && !/^index\.html?$/i.test(rest[0])) || (rest.length === 2 && /^index\.html?$/i.test(rest[1]));
-      if (ok) out.other.push(f);
+      /* subfolder cu nume ales (ex. modul-1): lecțiile din el, plus lecții puse fiecare în folderul lor */
+      const inner = rest.slice(1);
+      const ok = (inner.length === 1 && !/^index\.html?$/i.test(inner[0])) || (inner.length === 2 && /^index\.html?$/i.test(inner[1]));
+      if (ok) (out.byFolder[rest[0]] = out.byFolder[rest[0]] || []).push(f);
+      else if (rest.length === 2 && /^index\.html?$/i.test(rest[1])) out.other.push(f); // lecție într-un folder propriu
     }
   });
   const sort = a => a.sort((x, y) => x.path.localeCompare(y.path, "ro", { numeric: true }));
-  Object.values(out.byClass).forEach(sort); sort(out.other);
+  Object.values(out.byClass).forEach(sort); Object.values(out.byFolder).forEach(sort); sort(out.other);
   return out;
 }
 
@@ -134,11 +144,11 @@ function renderHome() {
   draw(null);
   loadTree().then(files => {
     counts = {};
-    MATERII.forEach(m => { const x = materialsOf(files, m.folder); counts[m.folder] = Object.values(x.byClass).reduce((a, l) => a + l.length, 0) + x.other.length; });
+    MATERII.forEach(m => { const x = materialsOf(files, m.folder); counts[m.folder] = [...Object.values(x.byClass), ...Object.values(x.byFolder)].reduce((a, l) => a + l.length, 0) + x.other.length; });
     draw(counts);
   }).catch(() => {});
 }
-function claseText(c) { return c.length === 1 ? `Clasa a ${ROMAN[c[0]]}-a` : "Clasele " + c.map(x => ROMAN[x]).join(", "); }
+function claseText(c) { if (!c.length) return "Pe module"; return c.length === 1 ? `Clasa a ${ROMAN[c[0]]}-a` : "Clasele " + c.map(x => ROMAN[x]).join(", "); }
 function footer() { return `<footer><div class="wrap"><span>Materialele merg direct în browser, pe telefon, laptop sau tabla interactivă.</span><span>© ${new Date().getFullYear()}</span></div></footer>`; }
 
 /* ---------- pagina unei discipline ---------- */
@@ -161,7 +171,12 @@ function renderSubject(folder) {
         ${list.length ? `<ul class="mats">${list.map(f => `<li><a href="${ROOT}${f.path.split("/").map(encodeURIComponent).join("/")}" data-sha="${f.sha}"><span class="t">${esc(niceName(f.path))}</span><span class="arr" aria-hidden="true">›</span></a></li>`).join("")}</ul>`
           : `<p class="none">Nu sunt încă materiale pentru această clasă.</p>`}
       </details>`;
-    $("#secs").innerHTML = classes.map(c => sec(`Clasa a ${ROMAN[c] || c}-a`, x.byClass[c] || [], "c" + c)).join("")
+    const named = (m.sectiuni || []).map(([f, t]) => ({ f, t }));
+    Object.keys(x.byFolder).filter(f => !named.some(n => n.f.toLowerCase() === f.toLowerCase())).sort((a, b) => a.localeCompare(b, "ro", { numeric: true }))
+      .forEach(f => named.push({ f, t: niceName(f + "/index.html") }));
+    const folderFiles = f => { const k = Object.keys(x.byFolder).find(k => k.toLowerCase() === f.toLowerCase()); return k ? x.byFolder[k] : []; };
+    $("#secs").innerHTML = named.map(n => sec(esc(n.t), folderFiles(n.f), "f-" + n.f)).join("")
+      + classes.map(c => sec(`Clasa a ${ROMAN[c] || c}-a`, x.byClass[c] || [], "c" + c)).join("")
       + (x.other.length ? sec("Alte materiale", x.other, "other") : "")
       || `<div class="empty" style="display:block">Disciplina nu are încă secțiuni.</div>`;
     fillTitles($("#secs"));
