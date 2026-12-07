@@ -1,0 +1,8 @@
+Comenzi git:
+    git add .
+    git commit -m "mesaj"
+    git push
+
+Link Prpiect git:
+    https://criscio.github.io/catalog-efs/
+    https://sccernaonline-sudo.github.io/resurse-scolare/
