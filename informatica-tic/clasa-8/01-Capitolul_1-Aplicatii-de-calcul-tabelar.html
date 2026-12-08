@@ -729,6 +729,57 @@ textarea.txt{width:100%;min-height:80px}
 #chapRebus .labdone{display:none!important}
 @media (max-width:520px){.submenu button{font-size:.85rem;padding:4px 10px}}
 
+/* ===== Evaluare scrisă – foaia de printare (același aspect ca la TIC cl. 7, Capitolul 2) ===== */
+@page evr{size:A4;margin:11mm 13mm}
+#printArea .evr{page:evr;font:10.5pt/1.3 Arial,Helvetica,sans-serif!important;color:#000!important;background:#fff!important;text-align:left!important}
+#printArea .evr+.evr{break-before:page!important}
+#printArea .evr *{color:#000!important;background:transparent!important;box-shadow:none!important;font-family:Arial,Helvetica,sans-serif!important;line-height:1.3!important}
+#printArea .evr .evr-h{display:flex!important;justify-content:space-between;gap:12px;border:0!important;border-bottom:2px solid #000!important;border-radius:0!important;padding:0 0 6px!important;margin:0 0 8px!important;font-size:11pt!important}
+#printArea .evr .evr-r{text-align:right!important}
+#printArea .evr .evr-n{display:flex!important;justify-content:space-between;gap:10px;margin:8px 0 4px!important;font-size:11pt!important}
+#printArea .evr h3{font-size:12pt!important;font-weight:700!important;margin:6px 0!important;text-align:left!important}
+#printArea .evr h4{font-size:11pt!important;font-weight:700!important;font-style:normal!important;margin:6px 0 2px!important;padding:0!important;border:0!important;text-align:left!important;break-after:avoid}
+#printArea .evr ol{margin:2px 0!important;padding-left:22px!important;list-style:decimal outside!important}
+#printArea .evr ol[type="a"]{list-style-type:lower-alpha!important}
+#printArea .evr li{display:list-item!important;margin:2px 0!important;padding:0!important;font-size:inherit!important;break-inside:avoid}
+#printArea .evr li::before,#printArea .evr li::after{content:none!important}
+#printArea .evr p{margin:2px 0!important;font-size:inherit!important}
+#printArea .evr .evr-a{display:grid!important;grid-template-columns:1fr 1fr;gap:16px}
+#printArea .evr table{border-collapse:collapse!important;width:100%!important;font-size:10pt!important}
+#printArea .evr th,#printArea .evr td{border:1px solid #000!important;padding:3px 5px!important;text-align:left!important;vertical-align:top!important}
+#printArea .evr .evr-b{margin:4px 0 10px!important}
+#printArea .evr .evr-b th{width:16%}
+#printArea .evr .evr-p{margin-top:8px!important;break-inside:avoid}
+#printArea .evr .evr-p th,#printArea .evr .evr-p td{padding:4px!important;text-align:center!important}
+#printArea .evr .evr-w{break-inside:avoid;margin-top:8px!important}
+#printArea .evr .evr-l{border-bottom:1px dotted #000!important;height:7.5mm!important}
+/* ===== Calculator de notă – același aspect ca la Ed. tehnologică cl. 5, Capitolul 1 ===== */
+.ncal{--nc-bg:#EEF6F0;--nc-surface:#FFFFFF;--nc-ink:#1D2B36;--nc-line:#D2E2D7;--nc-leaf:#2F8F4E;--nc-ok:#23803F;--nc-bad:#C8321F;
+ background:var(--nc-surface);color:var(--nc-ink);border:2px solid var(--nc-line);border-radius:18px;padding:16px;margin:18px 0 12px;
+ font-family:"Nunito",Arial,sans-serif;font-size:17px;line-height:1.55;text-align:left}
+:root[data-theme="dark"] .ncal{--nc-bg:#121D17;--nc-surface:#1B2A22;--nc-ink:#E7F0EA;--nc-line:#2D4136;--nc-leaf:#3FA35F;--nc-ok:#5BC27D;--nc-bad:#F06A5C}
+.ncal *{box-sizing:border-box}
+.ncal h3{font-family:"Baloo 2","Nunito",Arial,sans-serif;font-size:1.4rem;line-height:1.15;font-weight:800;margin:0 0 10px;color:var(--nc-ink)}
+.ncal .ncal-l{display:block;font-weight:800}
+.ncal input{font:inherit;color:var(--nc-ink);background:var(--nc-bg);border:2px solid var(--nc-line);border-radius:12px;padding:10px 12px;min-height:44px;max-width:100%}
+.ncal input:focus-visible{outline:3px solid var(--nc-leaf);outline-offset:1px}
+.ncal input.bad{border-color:var(--nc-bad)}
+.ncal .ncal-name{width:100%;max-width:420px;margin:6px 0}
+.ncal .ncal-v{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0 12px}
+.ncal .ncal-v b{font-weight:800}
+.ncal .ncal-p{min-width:44px;min-height:44px;border:2px solid var(--nc-line);background:var(--nc-surface);color:var(--nc-ink);border-radius:999px;padding:6px 14px;font:800 15px "Nunito",Arial,sans-serif;cursor:pointer}
+.ncal .ncal-p[aria-pressed="true"]{background:var(--nc-ink);color:var(--nc-surface);border-color:var(--nc-ink)}
+.ncal .ncal-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.ncal .ncal-g label{display:block;font-weight:800;font-size:14px}
+.ncal .ncal-g input{width:100%}
+.ncal .ncal-r{font-family:"Baloo 2","Nunito",Arial,sans-serif;font-size:26px;font-weight:800}
+.ncal .ncal-m{min-height:28px;margin:10px 0 0;font-weight:700}
+.ncal .ncal-m.ok{color:var(--nc-ok)}.ncal .ncal-m.bad{color:var(--nc-bad)}
+.ncal .ncal-b{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.ncal .ncal-b button{min-height:44px;border-radius:14px;padding:11px 18px;font:800 16px "Nunito",Arial,sans-serif;cursor:pointer}
+.ncal .ncal-save{border:none;background:var(--nc-leaf);color:#fff}
+.ncal .ncal-notes{background:var(--nc-surface);color:var(--nc-ink);border:2px solid var(--nc-ink)}
+@media print{.ncal{display:none!important}}
 </style>
 </head>
 <body>
@@ -2644,6 +2695,90 @@ const DICT=[
 ['zonă de celule','Grup dreptunghiular de celule alăturate, scris cu „:”.','A1:B10 = 20 de celule.',17,'L3b',['zona de celule'],'svg:zone']
 ];
 
+/* ===== Calculator de notă – același aspect ca la Ed. tehnologică cl. 5, Capitolul 1 =====
+   ncalMount(element, {lesson, cls, mat, variant:()=>'A'|'B', notes:()=>{…}})
+   lesson, cls și mat pot fi și funcții (se citesc abia la salvare).
+   Nota = suma punctelor + 1p din oficiu. Se salvează în prof_note_tabla cu eticheta lesson + ' – Evaluare scrisă A/B'.
+   Întoarce {setVariant(v)}, ca pastilele A/B ale calculatorului să urmeze varianta afișată. */
+function ncalMount(host,cfg){
+ const SUBJ=[['I',2.5],['II',2],['III',2],['IV',1.5],['V',1]];
+ const f=n=>String(Math.round(n*100)/100).replace('.',',');
+ const cat=n=>Math.min(10,Math.max(1,Math.floor(n+0.5+1e-9)));
+ const val=x=>typeof x==='function'?x():x;
+ const day=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+ host.classList.add('ncal');
+ host.innerHTML=`<h3>🧮 Calculator de notă</h3>
+<label class="ncal-l" for="ncalName">Numele elevului</label>
+<input type="text" id="ncalName" class="ncal-name" autocomplete="off">
+<div class="ncal-v" role="group" aria-label="Varianta elevului"><b>Varianta:</b><button type="button" class="ncal-p" data-ncv="A" aria-pressed="true">A</button><button type="button" class="ncal-p" data-ncv="B" aria-pressed="false">B</button></div>
+<div class="ncal-g">${SUBJ.map((s,i)=>`<div><label for="ncal${i}">Subiectul ${s[0]} (max. ${f(s[1])})</label><input type="text" inputmode="decimal" id="ncal${i}" placeholder="0"></div>`).join('')}</div>
+<div class="ncal-r" aria-live="polite"></div>
+<p class="ncal-m" aria-live="polite"></p>
+<div class="ncal-b"><button type="button" class="ncal-save">💾 Salvează nota</button><button type="button" class="ncal-notes">📋 Note salvate</button></div>`;
+ const q=s=>host.querySelector(s),ins=SUBJ.map((s,i)=>q('#ncal'+i)),msg=q('.ncal-m');
+ let V='A';
+ function setVariant(v){V=v==='B'?'B':'A';host.querySelectorAll('[data-ncv]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ncv===V)))}
+ host.querySelectorAll('[data-ncv]').forEach(b=>b.onclick=()=>setVariant(b.dataset.ncv));
+ setVariant(cfg.variant?cfg.variant():'A');
+ function sum(){let s=0,bad=false;
+  SUBJ.forEach((x,i)=>{const el=ins[i],raw=el.value.trim().replace(',','.');el.classList.remove('bad');if(raw==='')return;
+   let v=parseFloat(raw);if(isNaN(v)||v<0||!/^\d*\.?\d*$/.test(raw)){bad=true;el.classList.add('bad');return}
+   if(v>x[1]){v=x[1];el.value=f(v)}s+=v});
+  const nota=Math.round((s+1)*100)/100;q('.ncal-r').textContent=`Nota: ${f(nota)} (în catalog: ${cat(nota)})`;
+  return bad?null:{nota,sum:Math.round(s*100)/100}}
+ q('.ncal-g').addEventListener('input',sum);sum();
+ q('.ncal-save').onclick=()=>{const name=q('#ncalName').value.trim(),r=sum();
+  if(!name){msg.className='ncal-m bad';msg.textContent='Scrie numele elevului.';q('#ncalName').focus();return}
+  if(r===null){msg.className='ncal-m bad';msg.textContent='Corectează punctajele marcate cu roșu.';return}
+  let a=[];try{a=JSON.parse(localStorage.getItem('prof_note_tabla')||'[]')}catch(e){}if(!Array.isArray(a))a=[];
+  a.push({id:Date.now()+'-'+Math.random().toString(36).slice(2,7),d:day(),n:name,l:val(cfg.lesson)+' – Evaluare scrisă '+V,nota:r.nota,p:r.sum,t:9,c:val(cfg.cls),m:val(cfg.mat)});
+  try{localStorage.setItem('prof_note_tabla',JSON.stringify(a))}catch(e){msg.className='ncal-m bad';msg.textContent='Nota nu a putut fi salvată (memoria browserului e plină sau blocată).';return}
+  msg.className='ncal-m ok';msg.textContent=`✓ Nota ${f(r.nota)} a fost salvată pentru ${name} (varianta ${V}).`;
+  q('#ncalName').value='';ins.forEach(i=>i.value='');sum()};
+ q('.ncal-notes').onclick=()=>{if(cfg.notes)cfg.notes()};
+ return {setVariant};
+}
+/* ===== Evaluare scrisă – foaia de printare (același aspect ca la TIC cl. 7, Capitolul 2) =====
+   cfg.data(v) aduce varianta v la forma comună:
+   {I:[[întrebare,[opțiuni],indexCorect]], II:[[text,true/false]], III:[[text,răspuns]],
+    IV:{L:[coloana A], R:[coloana B], K:['c','a',…]}, V:[întrebare, barem]}
+   Întoarce funcția de printare: p(['A']), p(['B']), p(['A','B']), p(['bar']); fiecare foaie pe pagina ei. */
+function evrMake(cfg){
+ const MAX=[['I',2.5],['II',2],['III',2],['IV',1.5],['V',1]],L='abcdef';
+ const x=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const head=t=>`<div class="evr-h"><div><b>${cfg.disc}</b><br>${cfg.cap}</div><div class="evr-r"><b>${t}</b><br>Timp de lucru: 40 de minute</div></div>`;
+ const gap=q=>/…/.test(q)?x(q).replace(/…+/g,'…………'):x(q)+' …………';
+ function sheet(v){const e=cfg.data(v);
+  return `<div class="evr">${head('Varianta '+v)}
+<div class="evr-n"><span>Nume și prenume: ……………………………………………………</span><span>Data: ………………</span><span>Nota: …………</span></div>
+<h4>I. Alege răspunsul corect. (5 × 0,5p = 2,5p)</h4><ol>${e.I.map(q=>`<li>${x(q[0])}<br>${q[1].map((t,j)=>`${L[j]}) ${x(t)}`).join(' &nbsp; ')}</li>`).join('')}</ol>
+<h4>II. Scrie A (adevărat) sau F (fals). (4 × 0,5p = 2p)</h4><ol>${e.II.map(q=>`<li>${x(q[0])}</li>`).join('')}</ol>
+<h4>III. Completează. (4 × 0,5p = 2p)</h4><ol>${e.III.map(q=>`<li>${gap(q[0])}</li>`).join('')}</ol>
+<h4>IV. Asociază fiecărui element din coloana A explicația din coloana B. O variantă din B este în plus. (5 × 0,3p = 1,5p)</h4>
+<div class="evr-a"><div><b>A</b><ol>${e.IV.L.map(t=>`<li>${x(t)}</li>`).join('')}</ol></div><div><b>B</b><ol type="a">${e.IV.R.map(t=>`<li>${x(t)}</li>`).join('')}</ol></div></div>
+<p><b>Răspunsuri IV:</b> ${e.IV.L.map((t,i)=>`${i+1} – ……`).join(' &nbsp; ')}</p>
+<h4>V. Explică. (1p)</h4><p>${x(e.V[0])}</p><p><b>Din oficiu: 1p. Total: 10p.</b></p>
+<div class="evr-w"><p><b>Răspuns V:</b></p>${'<div class="evr-l"></div>'.repeat(4)}</div>
+<table class="evr-p"><tr><th>Subiect</th>${MAX.map(m=>`<th>${m[0]}</th>`).join('')}<th>Oficiu</th><th>Total</th><th>Nota</th></tr><tr><td>Punctaj</td>${MAX.map(m=>`<td>…/${String(m[1]).replace('.',',')}</td>`).join('')}<td>1</td><td>…/10</td><td></td></tr></table></div>`;}
+ function key(v){const e=cfg.data(v),K=e.IV.K,X=L.slice(0,e.IV.R.length).split('').find(c=>!K.includes(c));
+  return `<h3>Varianta ${v}</h3><table class="evr-b">
+<tr><th>I (2,5p)</th><td>${e.I.map((q,i)=>`${i+1} – ${L[q[2]]}`).join(' &nbsp;·&nbsp; ')} &nbsp;<i>(0,5p fiecare)</i></td></tr>
+<tr><th>II (2p)</th><td>${e.II.map((q,i)=>`${i+1} – ${q[1]?'A':'F'}`).join(' &nbsp;·&nbsp; ')} &nbsp;<i>(0,5p fiecare)</i></td></tr>
+<tr><th>III (2p)</th><td>${e.III.map((q,i)=>`${i+1}. ${x(q[1])}`).join('<br>')}<br><i>(0,5p fiecare; se acceptă orice formulare corectă)</i></td></tr>
+<tr><th>IV (1,5p)</th><td>${K.map((k,i)=>`${i+1} – ${k}`).join(' &nbsp;·&nbsp; ')}${X?` &nbsp;(în plus: ${X})`:''} &nbsp;<i>(0,3p fiecare)</i></td></tr>
+<tr><th>V (1p)</th><td>${x(e.V[0])}<br><b>${x(e.V[1])}</b></td></tr></table>`;}
+ const barem=()=>`<div class="evr">${head('Barem de corectare')}${key('A')}${key('B')}<p><b>Din oficiu: 1p. Total: 10p.</b> Nota = suma punctelor (cu oficiul inclus).</p></div>`;
+ return function(list){
+  let pa=document.getElementById('printArea');
+  if(!pa){document.body.insertAdjacentHTML('beforeend','<div id="printArea" aria-hidden="true"></div>');pa=document.getElementById('printArea');}
+  pa.className='';pa.innerHTML=list.map(k=>k==='bar'?barem():sheet(k)).join('');
+  const old=document.title;if(cfg.file)document.title=cfg.file+'-'+list.join('-').replace('bar','Barem');
+  document.body.classList.add('printing');
+  const done=()=>{document.body.classList.remove('printing');pa.innerHTML='';document.title=old;window.removeEventListener('afterprint',done);};
+  window.addEventListener('afterprint',done);
+  setTimeout(()=>{try{window.print();}catch(e){done();}},60);
+ };
+}
 const EVAL={
 A:{I:[['Registrul de calcul este:',['a) o pagină a unui fișier','b) fișierul creat cu o aplicație de calcul tabelar','c) un pătrățel din tabel'],'b'],
 ['Celula de pe coloana C și linia 7 se numește:',['a) 7C','b) CC7','c) C7'],'c'],
@@ -2965,43 +3100,30 @@ function renderChart(st){
  <div class="e-row"><div class="e-pills" role="group" aria-label="Varianta"><button class="e-pill" type="button" data-v="A" aria-pressed="true">Varianta A</button><button class="e-pill" type="button" data-v="B" aria-pressed="false">Varianta B</button></div><span class="timer" id="evTm" role="timer">40:00</span><button class="e-btn gh sm" type="button" id="evGo">▶ Pornește</button><button class="e-btn gh sm" type="button" id="evRs">↺ Reset</button><button class="e-btn gh sm" type="button" id="evBar" aria-pressed="false">👁 Arată baremul</button></div>
  <div class="e-row" style="margin-top:8px"><button class="e-btn gh sm" type="button" data-pr="A">🖨 Printează varianta A</button><button class="e-btn gh sm" type="button" data-pr="B">🖨 Printează varianta B</button><button class="e-btn gh sm" type="button" data-pr="AB">🖨 Printează A + B</button><button class="e-btn gh sm" type="button" data-pr="K">🖨 Printează baremul</button></div>
  <div id="evBody"></div>
- <div class="card"><h3 style="margin-top:0">Calculator de notă (profesor)</h3><label for="evName"><b>Elev:</b></label> <input class="txt" id="evName" type="text" autocomplete="off" style="width:min(320px,100%)"><div class="row" style="margin-top:8px">${[['I',2.5],['II',2],['III',2],['IV',1.5],['V',1]].map(s=>`<label>${s[0]} (max ${String(s[1]).replace('.',',')}): <input class="txt evp" data-max="${s[1]}" type="text" inputmode="decimal" style="width:70px"></label>`).join('')}</div><p>Nota: <b id="evNota" style="font-size:1.4rem">–</b></p><div class="e-row"><button class="e-btn" type="button" id="evSave">💾 Salvează nota</button><button class="e-btn gh" type="button" id="evNotes">📋 Note salvate</button></div><p class="tiny" id="evMsg" aria-live="polite"></p></div>
+ <div id="ncal"></div>
  <div class="next"><button class="btn" type="button" data-go="catalog">Mai departe: Catalog ▶</button></div>`;
  function evHTML(v){const E=EVAL[v];const bar=t=>`<span class="bar">${esc(t)}</span>`;
-  return `<div class="ev"><h4>I. Alege răspunsul corect (5 × 0,5p = 2,5p)</h4><ol>${E.I.map(q=>`<li>${esc(q[0])} ${q[1].map(esc).join(' &nbsp; ')} ${bar(q[2])}</li>`).join('')}</ol></div>
+  return `<div class="ev"><h4>I. Alege răspunsul corect (5 × 0,5p = 2,5p)</h4><ol>${E.I.map(q=>`<li>${esc(q[0])}<br>${q[1].map(esc).join(' &nbsp; ')} ${bar(q[2])}</li>`).join('')}</ol></div>
   <div class="ev"><h4>II. Scrie A (adevărat) sau F (fals) (4 × 0,5p = 2p)</h4><ol start="6">${E.II.map(q=>`<li>${esc(q[0])} ${bar(q[1])}</li>`).join('')}</ol></div>
   <div class="ev"><h4>III. Completează (4 × 0,5p = 2p)</h4><ol start="10">${E.III.map(q=>`<li>${esc(q[0])} ${bar(q[1])}</li>`).join('')}</ol></div>
   <div class="ev"><h4>IV. Asociază (5 × 0,3p = 1,5p) – o variantă rămâne nefolosită</h4><div class="grid2"><div>${E.IV.l.map(esc).join('<br>')}</div><div>${E.IV.r.map(esc).join('<br>')}</div></div>${bar(E.IV.k)}</div>
   <div class="ev"><h4>V. Explică (1p)</h4><p>${esc(E.V[0])}</p>${bar(E.V[1])}</div><p class="tiny">1 punct din oficiu. Total: 10 puncte.</p>`}
  const evDraw=()=>{$('#evBody').innerHTML=evHTML(evV)};
- $$('[data-v]',sec).forEach(p=>p.onclick=()=>{evV=p.dataset.v;$$('[data-v]',sec).forEach(x=>x.setAttribute('aria-pressed',String(x===p)));evDraw()});
+ $$('[data-v]',sec).forEach(p=>p.onclick=()=>{evV=p.dataset.v;$$('[data-v]',sec).forEach(x=>x.setAttribute('aria-pressed',String(x===p)));evDraw();ncal.setVariant(evV)});
  const evShow=()=>{const m=Math.floor(evT/60),s=evT%60;$('#evTm').textContent=m+':'+String(s).padStart(2,'0');$('#evTm').classList.toggle('red',evT<=300)};
  $('#evGo').onclick=()=>{if(evIv){clearInterval(evIv);evIv=null;$('#evGo').textContent='▶ Pornește'}else{evIv=setInterval(()=>{evT=Math.max(0,evT-1);evShow();if(!evT){clearInterval(evIv);evIv=null;$('#evGo').textContent='▶ Pornește'}},1000);$('#evGo').textContent='⏸ Pauză'}};
  $('#evRs').onclick=()=>{clearInterval(evIv);evIv=null;evT=2400;evShow();$('#evGo').textContent='▶ Pornește'};
  $('#evBar').onclick=()=>{const on=$('#evBar').getAttribute('aria-pressed')!=='true';$('#evBar').setAttribute('aria-pressed',String(on));$('#evBar').textContent=on?'🙈 Ascunde baremul':'👁 Arată baremul';sec.classList.toggle('showbar',on)};
- const evNum=s=>parseFloat(String(s).replace(',','.'));
- function evCalc(){let sum=0,ok=true;$$('.evp',sec).forEach(i=>{let v=evNum(i.value);const mx=+i.dataset.max;if(i.value.trim()==='')v=0;if(isNaN(v)){ok=false;return}if(v>mx){v=mx;i.value=String(mx).replace('.',',')}if(v<0){v=0;i.value='0'}sum+=v});const nota=sum+1;$('#evNota').textContent=ok?fmt2(nota)+' (catalog: '+catalogN(nota)+')':'–';return ok?{nota,sum}:null}
- $$('.evp',sec).forEach(i=>i.oninput=evCalc);
- $('#evSave').onclick=()=>{const n=$('#evName').value.trim(),r=evCalc();if(!n){$('#evMsg').textContent='Scrie numele elevului.';return}if(!r){$('#evMsg').textContent='Verifică punctajele.';return}
-  const a=LS.get('prof_note_tabla',[]);a.push({id:Date.now()+'-'+Math.random().toString(36).slice(2,7),d:isoDay(),n,l:LESSON+' – Evaluare scrisă '+evV,nota:Math.round(r.nota*100)/100,p:Math.round(r.sum*100)/100,t:9,c:CAT_CLS,m:CAT_MAT});LS.set('prof_note_tabla',a);
-  $('#evMsg').textContent='✓ Nota a fost salvată: '+fmt2(r.nota)+' (catalog: '+catalogN(r.nota)+'). O vezi în „Note salvate” și în Catalog, la „Evaluare sumativă”.'};
- $('#evNotes').onclick=()=>{ENG.Board.open();setTimeout(()=>{const b=$('#eBNotes');if(b)b.click()},0)};
+ /* calculatorul de notă (componenta comună ncalMount) */
+ const ncal=ncalMount($('#ncal',sec),{lesson:()=>LESSON,cls:()=>CAT_CLS,mat:()=>CAT_MAT,variant:()=>evV,notes:()=>{ENG.Board.open();setTimeout(()=>{const b=$('#eBNotes');if(b)b.click()},0)}});
  evDraw();evShow();
- /* printare */
- function prVar(v){const E=EVAL[v];return `<div class="pp"><div class="hd"><span>Nume: ...........................................</span><span>Data: ..................</span><span>Nota: ..........</span></div><h1>Evaluare – Capitolul 1: Aplicații de calcul tabelar (Informatică și TIC, cl. a VIII-a) · Varianta ${v}</h1>
- <h2>I. Încercuiește litera răspunsului corect. (5 × 0,5p = 2,5p)</h2><ol>${E.I.map(q=>`<li>${esc(q[0])}<br>${q[1].map(esc).join(' &nbsp;&nbsp; ')}</li>`).join('')}</ol>
- <h2>II. Scrie A (adevărat) sau F (fals). (4 × 0,5p = 2p)</h2><ol start="6">${E.II.map(q=>`<li>${esc(q[0])} &nbsp; ……</li>`).join('')}</ol>
- <h2>III. Completează spațiile libere. (4 × 0,5p = 2p)</h2><ol start="10">${E.III.map(q=>`<li>${esc(q[0])}</li>`).join('')}</ol>
- <h2>IV. Asociază fiecare cifră cu litera potrivită. O literă rămâne nefolosită. (5 × 0,3p = 1,5p)</h2><table><tr><td style="width:40%">${E.IV.l.map(esc).join('<br>')}</td><td>${E.IV.r.map(esc).join('<br>')}</td></tr></table><p>Răspuns: 1 – … &nbsp; 2 – … &nbsp; 3 – … &nbsp; 4 – … &nbsp; 5 – …</p>
- <h2>V. ${esc(E.V[0])} (1p)</h2><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div>
- <p style="margin-top:6px">Se acordă 1 punct din oficiu. Timp de lucru: 40 de minute.</p></div>`}
- function prKey(){return `<div class="pp"><h1>Barem – Evaluare Capitolul 1: Aplicații de calcul tabelar (Informatică și TIC, cl. a VIII-a)</h1>${['A','B'].map(v=>{const E=EVAL[v];return `<h2>Varianta ${v}</h2><p><b>I.</b> ${E.I.map((q,i)=>(i+1)+'–'+q[2]).join(', ')} (5 × 0,5p) &nbsp; <b>II.</b> ${E.II.map((q,i)=>(i+6)+'–'+q[1]).join(', ')} (4 × 0,5p)<br><b>III.</b> ${E.III.map((q,i)=>(i+10)+'. '+esc(q[1])).join('; ')} (4 × 0,5p)<br><b>IV.</b> ${esc(E.IV.k)} (5 × 0,3p)<br><b>V.</b> ${esc(E.V[1])}</p>`}).join('')}<p>Din oficiu: 1p. Total: 10p. Nota = punctajul obținut + 1.</p></div>`}
- $$('[data-pr]',sec).forEach(b=>b.onclick=()=>{
-  if(!$('#printArea'))document.body.insertAdjacentHTML('beforeend','<div id="printArea" aria-hidden="true"></div>');
-  const pa=$('#printArea'),k=b.dataset.pr;pa.innerHTML=k==='K'?prKey():k==='AB'?prVar('A')+prVar('B'):prVar(k);
-  const clean=()=>{document.body.classList.remove('printing');pa.innerHTML=''};
-  document.body.classList.add('printing');window.addEventListener('afterprint',clean,{once:true});
-  setTimeout(()=>{try{window.print()}catch(e){}setTimeout(()=>{if(document.body.classList.contains('printing'))clean()},1500)},50)});
+ /* printare: același aspect ca la TIC cl. 7, Capitolul 2. Prefixele „a) ”, „1. ” din date se scot, foaia le pune singură. */
+ const evrPrint=evrMake({disc:'Informatică și TIC – clasa a VIII-a',cap:'Evaluare scrisă – Capitolul 1: Aplicații de calcul tabelar',file:'Evaluare-Calcul-tabelar-TIC8',
+  data:v=>{const E=EVAL[v],cut=t=>String(t).replace(/^\s*(\d+\.|[a-f]\))\s*/,''),k={};
+   String(E.IV.k).replace(/(\d)\s*[–-]\s*([a-f])/g,(m,n,l)=>{k[n]=l});
+   return {I:E.I.map(q=>[q[0],q[1].map(cut),'abcd'.indexOf(q[2])]),II:E.II.map(q=>[q[0],q[1]==='A']),III:E.III,
+    IV:{L:E.IV.l.map(cut),R:E.IV.r.map(cut),K:E.IV.l.map((_,i)=>k[i+1])},V:E.V}}});
+ $$('[data-pr]',sec).forEach(b=>b.onclick=()=>{const k=b.dataset.pr;evrPrint(k==='K'?['bar']:k==='AB'?['A','B']:[k])});
 })();
 
 /* ================= CATALOG comun (toate clasele și materiile) ================= */

@@ -636,6 +636,25 @@ nav#tabs.tabs::-webkit-scrollbar{display:none}
  #printArea .ev .ln{border-bottom:1pt solid #000;height:16pt}
  #printArea .ev .evpg{break-before:page}
  #printArea .ev .evpg:first-child{break-before:auto}
+ /* foaia de evaluare – același aspect ca la TIC cl. 7, Capitolul 2 */
+ @page evr{size:A4;margin:11mm 13mm}
+ #printArea .evr{page:evr;font-family:Arial,Helvetica,sans-serif;font-size:10.5pt;line-height:1.3;color:#000}
+ #printArea .evr .ph{display:flex;justify-content:space-between;gap:12px;border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:8px;font-size:11pt}
+ #printArea .evr .pn{display:flex;justify-content:space-between;gap:10px;margin:8px 0 4px;font-size:11pt}
+ #printArea .evr h3{font-size:12pt;margin:6px 0;text-align:left}
+ #printArea .evr h4{font-size:11pt;margin:6px 0 2px;break-after:avoid}
+ #printArea .evr ol{margin:2px 0;padding-left:22px}
+ #printArea .evr li{margin:2px 0;break-inside:avoid}
+ #printArea .evr p{margin:2px 0}
+ #printArea .evr .assoc{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+ #printArea .evr .bt{border-collapse:collapse;width:100%;font-size:10pt;margin:4px 0 10px}
+ #printArea .evr .bt th,#printArea .evr .bt td{border:1px solid #000;padding:3px 5px;text-align:left;vertical-align:top}
+ #printArea .evr .bt th{width:16%}
+ #printArea .evr .pt{border-collapse:collapse;margin-top:8px;width:100%;font-size:10pt;break-inside:avoid}
+ #printArea .evr .pt th,#printArea .evr .pt td{border:1px solid #000;padding:4px;text-align:center}
+ #printArea .evr.brk{break-before:page}
+ #printArea .evr .wa{break-inside:avoid;margin-top:8px}
+ #printArea .evr .wl{border-bottom:1px dotted #000;height:7.5mm}
 }
 
 /* ===== catalog ===== */
@@ -1239,7 +1258,7 @@ nav#tabs.tabs::-webkit-scrollbar{display:none}
   <p class="muted small" style="margin:4px 0 0">Fiecare variantă încape pe o pagină A4. Fără imprimantă: alege „Salvează ca PDF”.</p>
   <div id="evBody"></div>
   <div class="box" style="margin-top:18px">
-    <h3 style="margin-top:0">🧮 Calculator de notă (pentru profesor)</h3>
+    <h3 style="margin-top:0">🧮 Calculator de notă</h3>
     <label for="evName"><b>Numele elevului</b></label><br>
     <input type="text" id="evName" autocomplete="off" style="width:100%;max-width:420px;margin:6px 0">
     <div class="pills" role="group" aria-label="Varianta elevului"><span style="font-weight:800;align-self:center">Varianta:</span><button class="pill" type="button" data-cv="A" aria-pressed="true">A</button><button class="pill" type="button" data-cv="B" aria-pressed="false">B</button></div>
@@ -3437,29 +3456,39 @@ function printHTML(html){
 })();
 
 /* ================== EVALUARE: PRINTARE ================== */
-const EV_TITLE='Evaluare – Capitolul 1: Alimente și produse alimentare';
-function evPage(v){
+/* Aspectul foii de evaluare este cel de la TIC cl. 7, Capitolul 2 (antet, nume, subiecte, punctaj). */
+const EV_DISC='Educație tehnologică – clasa a V-a';
+const EV_CAP='Evaluare scrisă – Capitolul 1: Alimente și produse alimentare';
+const EV_MAX=[['I',2.5],['II',2],['III',2],['IV',1.5],['V',1]];
+const evHead=t=>`<div class="ph"><div><b>${EV_DISC}</b><br>${EV_CAP}</div><div style="text-align:right"><b>${t}</b><br>Timp de lucru: 40 de minute</div></div>`;
+const evP=x=>String(x).replace('.',',');
+function evPage(v,brk){
  const e=EV[v],Lt='abcdef';
- const n=Math.max(e.IV.L.length,e.IV.R.length);
- return `<div class="evpg"><div class="evh"><div><b>${EV_TITLE}</b><br>Educație tehnologică · clasa a V-a</div><div style="text-align:right"><b>Varianta ${v}</b></div></div>
- <div class="rub"><span>Nume: ________________________________</span><span>Data: ____________</span><span>Nota: ________</span></div>
- <div style="font-size:9.5pt">Se acordă 1 punct din oficiu. Timp de lucru: 40 de minute.</div>
- <h4>I. Încercuiește litera variantei corecte. (5 × 0,5 p = 2,5 p)</h4><ol>${e.I.map(q=>`<li>${esc(q[0])}<div class="op">${q[1].map((o,j)=>`<span>${Lt[j]}) ${esc(o)}</span>`).join('')}</div></li>`).join('')}</ol>
- <h4>II. Scrie A (adevărat) sau F (fals) în căsuță. (4 × 0,5 p = 2 p)</h4><ol start="6">${e.II.map(q=>`<li>${esc(q[0])}<span class="box2"></span></li>`).join('')}</ol>
- <h4>III. Completează spațiile libere. (4 × 0,5 p = 2 p)</h4><ol start="10">${e.III.map(q=>`<li>${esc(q[0]).replace('…','______________')}</li>`).join('')}</ol>
- <h4>IV. Asociază fiecare categorie din coloana A cu alimentul potrivit din coloana B (o variantă este în plus). (5 × 0,3 p = 1,5 p)</h4>
- <table><tr><th style="width:55%">A</th><th>B</th></tr>${Array.from({length:n},(_,i)=>`<tr><td>${e.IV.L[i]?`${14+i}. ${esc(e.IV.L[i])}`:''}</td><td>${e.IV.R[i]?`${Lt[i]}) ${esc(e.IV.R[i])}`:''}</td></tr>`).join('')}</table>
- <div style="margin-top:3pt">Răspuns: ${e.IV.L.map((x,i)=>`${14+i} – ___`).join('&nbsp;&nbsp; ')}</div>
- <h4>V. Explică. (1 p)</h4><div>19. ${esc(e.V.q)}</div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>`;
+ const name=`<div class="pn"><span>Nume și prenume: ……………………………………………………</span><span>Data: ………………</span><span>Nota: …………</span></div>`;
+ const pts=`<table class="pt"><tr><th>Subiect</th>${EV_MAX.map(([s])=>`<th>${s}</th>`).join('')}<th>Oficiu</th><th>Total</th><th>Nota</th></tr><tr><td>Punctaj</td>${EV_MAX.map(([s,m])=>`<td>…/${evP(m)}</td>`).join('')}<td>1</td><td>…/10</td><td></td></tr></table>`;
+ return `<div class="evr${brk?' brk':''}">${evHead('Varianta '+v)}${name}
+ <h4>I. Alege răspunsul corect. (5 × 0,5p = 2,5p)</h4><ol>${e.I.map(q=>`<li>${esc(q[0])}<br>${q[1].map((o,j)=>`${Lt[j]}) ${esc(o)}`).join(' &nbsp; ')}</li>`).join('')}</ol>
+ <h4>II. Scrie A (adevărat) sau F (fals). (4 × 0,5p = 2p)</h4><ol>${e.II.map(q=>`<li>${esc(q[0])}</li>`).join('')}</ol>
+ <h4>III. Completează. (4 × 0,5p = 2p)</h4><ol>${e.III.map(q=>`<li>${esc(q[0]).replace('…','…………')}</li>`).join('')}</ol>
+ <h4>IV. Asociază fiecare categorie din coloana A cu alimentul potrivit din coloana B. O variantă din B este în plus. (5 × 0,3p = 1,5p)</h4>
+ <div class="assoc"><div><b>A</b><ol>${e.IV.L.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div><div><b>B</b><ol type="a">${e.IV.R.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div></div>
+ <p><b>Răspunsuri IV:</b> ${e.IV.L.map((x,i)=>`${i+1} – ……`).join(' &nbsp; ')}</p>
+ <h4>V. Explică. (1p)</h4><p>${esc(e.V.q)}</p><p><b>Din oficiu: 1p. Total: 10p.</b></p>
+ <div class="wa"><p><b>Răspuns V:</b></p>${'<div class="wl"></div>'.repeat(4)}</div>${pts}</div>`;
 }
 function evBarem(){
- const one=v=>{const e=EV[v],Lt='abcd';return `<h4>Varianta ${v}</h4><div>I. ${e.I.map((q,i)=>`${i+1} – ${Lt[q[2]]}`).join('; ')} (5 × 0,5 p)</div><div>II. ${e.II.map((q,i)=>`${i+6} – ${q[1]?'A':'F'}`).join('; ')} (4 × 0,5 p)</div><div>III. ${e.III.map((q,i)=>`${i+10} – ${esc(q[1])}`).join('; ')} (4 × 0,5 p)</div><div>IV. ${e.IV.ans.map((a,i)=>`${i+14} – ${a}`).join('; ')} (în plus: ${e.IV.extra}) (5 × 0,3 p)</div><div>V. ${esc(e.V.bar)}</div>`};
- return `<div class="evpg"><div class="evh"><div><b>Barem – ${EV_TITLE.replace('Evaluare – ','')}</b><br>Educație tehnologică · clasa a V-a</div></div>${one('A')}${one('B')}<p style="margin-top:6pt">Se acordă 1 punct din oficiu. Total: 10 puncte.</p></div>`;
+ const one=v=>{const e=EV[v],Lt='abcd';return `<h3>Varianta ${v}</h3><table class="bt">
+<tr><th>I (2,5p)</th><td>${e.I.map((q,i)=>`${i+1} – ${Lt[q[2]]}`).join(' &nbsp;·&nbsp; ')} &nbsp;<i>(0,5p fiecare)</i></td></tr>
+<tr><th>II (2p)</th><td>${e.II.map((q,i)=>`${i+1} – ${q[1]?'A':'F'}`).join(' &nbsp;·&nbsp; ')} &nbsp;<i>(0,5p fiecare)</i></td></tr>
+<tr><th>III (2p)</th><td>${e.III.map((q,i)=>`${i+1}. ${esc(q[1])}`).join('<br>')}<br><i>(0,5p fiecare; se acceptă orice formulare corectă)</i></td></tr>
+<tr><th>IV (1,5p)</th><td>${e.IV.ans.map((a,i)=>`${i+1} – ${a}`).join(' &nbsp;·&nbsp; ')} &nbsp;(în plus: ${e.IV.extra}) &nbsp;<i>(0,3p fiecare)</i></td></tr>
+<tr><th>V (1p)</th><td>${esc(e.V.q)}<br><b>${esc(e.V.bar)}</b></td></tr></table>`};
+ return `<div class="evr">${evHead('Barem de corectare')}${one('A')}${one('B')}<p><b>Din oficiu: 1p. Total: 10p.</b> Nota = suma punctelor (cu oficiul inclus).</p></div>`;
 }
-$('#evPrA').onclick=()=>printHTML(`<div class="ev">${evPage('A')}</div>`);
-$('#evPrB').onclick=()=>printHTML(`<div class="ev">${evPage('B')}</div>`);
-$('#evPrAB').onclick=()=>printHTML(`<div class="ev">${evPage('A')}${evPage('B')}</div>`);
-$('#evPrBar').onclick=()=>printHTML(`<div class="ev">${evBarem()}</div>`);
+$('#evPrA').onclick=()=>printHTML(evPage('A'));
+$('#evPrB').onclick=()=>printHTML(evPage('B'));
+$('#evPrAB').onclick=()=>printHTML(evPage('A')+evPage('B',true));
+$('#evPrBar').onclick=()=>printHTML(evBarem());
 
 /* ================== REBUSURILE FOILOR ȘI AL CAPITOLULUI ================== */
 Object.entries(SHEET_REB).forEach(([loc,R])=>{
