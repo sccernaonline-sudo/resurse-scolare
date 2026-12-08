@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Capitolul 2 – Aplicații de prelucrare audio-video</title>
+<title>Cap. 2 – Aplicații de prelucrare audio-video</title>
 <script>try{var _t=localStorage.getItem('elev_tema');document.documentElement.setAttribute('data-theme',_t==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -203,6 +203,19 @@ select.good,input.good{border-color:var(--green);background:var(--green2)}
 .notebook .psc{font-size:14px;color:var(--muted);padding-left:14px}
 .r{color:var(--red);text-decoration:underline;font-weight:800}
 /* evaluare */
+/* evaluare – aspect ca la clasa a VI-a */
+#s-eval .pills{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#s-eval .pill{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer;font-weight:700;font-size:14px;min-height:38px}
+#s-eval .pill[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+:root[data-theme="dark"] #s-eval .pill[aria-pressed="true"]{color:#0f1a14}
+#s-eval .row>.btn.sm{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:12px;font-weight:700;cursor:pointer}
+#s-eval .row>.btn.sm:hover{border-color:var(--green)}
+#s-eval .row>.timer{font-size:34px;font-weight:800;text-align:left}
+#s-eval .eitem{margin:6px 0;padding:8px 10px;border-radius:10px;background:var(--paper);border:1px solid var(--line)}
+#s-eval .bar{background:var(--green2);color:var(--green);border-radius:8px;padding:1px 8px}
+#s-eval .showbar .bar{display:inline-block}
+#s-eval .evg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){#s-eval .evg{grid-template-columns:1fr}}
 .timer{font-size:46px;font-weight:900;text-align:center;font-variant-numeric:tabular-nums}
 .timer.late{color:var(--red)}
 .ev h4{margin:18px 0 6px;font-size:18px}
@@ -1209,12 +1222,22 @@ nav#tabs .tab[aria-current="page"]{font-weight:800}
 
 <!-- ================= EVAL ================= -->
 <section class="sheet" id="s-eval" aria-labelledby="h-eval">
-  <div class="kicker">La oră · test scris, proiectat pe tablă</div>
-  <h2 id="h-eval">📝 Evaluare scrisă – Capitolul 2</h2>
-  <p class="lead">Pe caiet scrieți doar numărul itemului și răspunsul. Colegii de bancă au variante diferite (A și B). Timp de lucru: 40 de minute.</p>
-  <div class="pills" role="group" aria-label="Varianta"><button type="button" id="evA" aria-pressed="true">Varianta A</button><button type="button" id="evB" aria-pressed="false">Varianta B</button></div>
-  <div class="card"><div class="timer" id="evTimer" aria-live="off">40:00</div><div class="row" style="justify-content:center"><button class="btn" type="button" id="evStart">▶ Pornește</button><button class="btn sec" type="button" id="evReset">↺ Reset</button><button class="btn sec" type="button" id="evBar" aria-pressed="false">👁 Arată baremul</button></div><div class="row" style="justify-content:center;margin-top:10px"><button class="btn sec" type="button" id="evPrA">🖨 Printează varianta A</button><button class="btn sec" type="button" id="evPrB">🖨 Printează varianta B</button><button class="btn sec" type="button" id="evPrAB">🖨 Printează varianta A + B</button><button class="btn sec" type="button" id="evPrBar">🖨 Printează baremul</button></div><p class="small" style="text-align:center;margin-bottom:0">Fiecare variantă încape pe o singură pagină A4, alb-negru, cu Nume, Dată și Notă. „A + B” scoate două pagini. Din fereastra de printare poți alege și „Salvează ca PDF”.</p></div>
-  <div class="ev card" id="evBody"></div>
+  <div class="kicker">Evaluare scrisă · 40 de minute</div>
+  <h2 id="h-eval">📝 Evaluare – Capitolul 2</h2>
+  <p class="lead">Testul se proiectează pe tablă. Pe caiet scrieți doar numărul itemului și răspunsul. Colegii de bancă au variante diferite (A și B).</p>
+  <div class="row">
+    <div class="pills" role="group" aria-label="Varianta" style="margin:0"><button class="pill" type="button" id="evA" aria-pressed="true">Varianta A</button><button class="pill" type="button" id="evB" aria-pressed="false">Varianta B</button></div>
+    <span class="timer" id="evTimer" aria-live="off">40:00</span>
+    <button class="btn sm" type="button" id="evStart">▶ Pornește</button><button class="btn sm" type="button" id="evReset">↺ Reset</button>
+    <button class="btn sm" type="button" id="evBar" aria-pressed="false">👁 Arată baremul</button>
+  </div>
+  <div class="row" style="margin-top:8px">
+    <button class="btn sm" type="button" id="evPrA">🖨 Printează varianta A</button>
+    <button class="btn sm" type="button" id="evPrB">🖨 Printează varianta B</button>
+    <button class="btn sm" type="button" id="evPrAB">🖨 Printează A + B</button>
+    <button class="btn sm" type="button" id="evPrBar">🖨 Printează baremul</button>
+  </div>
+  <div id="evBody"></div>
   <div class="card">
     <h4>🧮 Calculator de notă (pentru profesor)</h4>
     <label for="evName"><b>Numele elevului</b></label><input id="evName" type="text" style="width:100%;margin:4px 0 10px">
@@ -2982,7 +3005,13 @@ function evHTML(v){const E=EVAL[v];let html=`<h3 style="margin-top:0">Varianta $
  html+=`<h4>IV. Asociază fiecărui element din coloana A explicația din coloana B. O variantă din B este în plus. (5 × 0,3p = 1,5p)</h4><div class="assoc"><div><b>A</b><ol>${E.IV.L.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div><div><b>B</b><ol type="a">${E.IV.R.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div></div><p><span class="bar">${E.IV.K.map((k,i)=>`${i+1}–${k}`).join(', ')}</span></p>`;
  html+=`<h4>V. Explică. (1p)</h4><p>${esc(E.V[0])}<br><span class="bar">${esc(E.V[1])}</span></p><p><b>Din oficiu: 1p. Total: 10p.</b></p>`;
  return html;}
-function renderEval(){$('#evBody').innerHTML=evHTML(evV);}
+function evScreen(v){const E=EVAL[v],L='abcdef',c=(t,b)=>`<div class="card"><h3 style="margin-top:0">${t}</h3>${b}</div>`;
+ return c('I. Alege răspunsul corect. (5 × 0,5p = 2,5p)',E.I.map(([q,o,k],i)=>`<div class="eitem"><b>${i+1}.</b> ${esc(q)}<span class="bar">${L[k]}</span><br>${o.map((t,j)=>`<span style="margin-right:14px">${L[j]}) ${esc(t)}</span>`).join('')}</div>`).join(''))
+ +c('II. Scrie A (adevărat) sau F (fals). (4 × 0,5p = 2p)',E.II.map(([q,a],i)=>`<div class="eitem"><b>${L[i]})</b> ${esc(q)}<span class="bar">${a?'A':'F'}</span></div>`).join(''))
+ +c('III. Completează spațiile libere. (4 × 0,5p = 2p)',E.III.map(([q,a],i)=>`<div class="eitem"><b>${i+1}.</b> ${esc(q)}<span class="bar">${esc(a)}</span></div>`).join(''))
+ +c('IV. Asociază fiecare element din coloana A cu descrierea din coloana B. O variantă din B este în plus. (5 × 0,3p = 1,5p)',`<div class="evg"><div><b>A</b>${E.IV.L.map((x,i)=>`<div class="eitem">${i+1}. ${esc(x)}<span class="bar">${i+1}–${E.IV.K[i]}</span></div>`).join('')}</div><div><b>B</b>${E.IV.R.map((x,i)=>`<div class="eitem">${L[i]}) ${esc(x)}</div>`).join('')}</div></div>`)
+ +c('V. Răspunde. (1p)',`<div class="eitem">${esc(E.V[0])}<span class="bar" style="white-space:normal">${esc(E.V[1])}</span></div><p style="margin:8px 0 0"><b>Din oficiu: 1p.</b> Total: 10p.</p>`);}
+function renderEval(){$('#evBody').innerHTML=evScreen(evV);}
 ['A','B'].forEach(v=>$('#ev'+v).addEventListener('click',()=>{evV=v;$('#evA').setAttribute('aria-pressed',v==='A'?'true':'false');$('#evB').setAttribute('aria-pressed',v==='B'?'true':'false');renderEval();}));
 $('#evBar').addEventListener('click',()=>{const on=$('#evBody').classList.toggle('showbar');$('#evBar').setAttribute('aria-pressed',on?'true':'false');$('#evBar').textContent=on?'🙈 Ascunde baremul':'👁 Arată baremul';});
 let evRem=2400,evInt=null;const evShow=()=>{const t=$('#evTimer');t.textContent=`${pad(Math.floor(evRem/60))}:${pad(evRem%60)}`;t.classList.toggle('late',evRem<=300);};
@@ -3262,6 +3291,5 @@ ENG.init({
 showSheet(LS.gets(KEY_SHEET)||'start');
 
 </script>
-<script src="../../assets/inapoi.js" data-text="Înapoi la portal"></script>
 </body>
 </html>
