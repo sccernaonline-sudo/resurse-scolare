@@ -66,7 +66,21 @@ function repoInfo() {
 
 /* ---------- lista fișierelor din repo (GitHub API), păstrată 5 minute în telefon ---------- */
 const TREE_KEY = "portal_tree_v1", TREE_TTL = 5 * 60 * 1000;
+/* deschis de pe laptop (din fișier sau cu Live Server: localhost, 127.0.0.1, rețeaua de acasă):
+   lista vine din assets/lista-locala.js, făcută de actualizeaza-lista-locala.bat */
+const LOCAL = location.protocol === "file:" || /^(localhost|127\.|\[::1\]$|192\.168\.|10\.)/.test(location.hostname);
+function loadLocal() {
+  return new Promise((ok, ko) => {
+    const done = () => { const L = window.PORTAL_LISTA_LOCALA; L && Array.isArray(L.files) ? ok(L.files.map(f => ({ ...f, sha: "local:" + f.path }))) : ko(new Error("lista locală")); };
+    if (window.PORTAL_LISTA_LOCALA) return done();
+    const s = document.createElement("script");
+    s.src = ROOT + "assets/lista-locala.js?" + Date.now();
+    s.onload = done; s.onerror = () => ko(new Error("lista locală lipsește"));
+    document.head.appendChild(s);
+  });
+}
 async function loadTree() {
+  if (LOCAL) { try { return await loadLocal(); } catch (e) { /* fără listă locală: încearcă GitHub */ } }
   const cached = store.get(TREE_KEY);
   if (cached && Date.now() - cached.t < TREE_TTL) return cached.files;
   const { owner, repo } = repoInfo();
@@ -121,6 +135,7 @@ function niceName(path) {
 }
 const TITLE_KEY = "portal_titles_v1";
 async function fillTitles(root) {
+  if (LOCAL) return; // de pe laptop titlurile vin din lista locală (browserul nu are voie să citească fișierele)
   const cache = store.get(TITLE_KEY) || {};
   const links = [...root.querySelectorAll("[data-sha]")];
   await Promise.all(links.map(async a => {
@@ -148,7 +163,7 @@ function renderHome() {
     const q = norm($("#q").value.trim());
     const list = MATERII.filter(m => !q || norm(m.nume + " " + m.descriere).includes(q));
     $("#grid").innerHTML = list.map(m => `
-      <a class="subj" href="${ROOT}${esc(m.folder)}/">
+      <a class="subj" href="${ROOT}${esc(m.folder)}/index.html">
         <span class="ico" style="background:${esc(m.culoare)}" aria-hidden="true">${m.icon}</span>
         <span class="txt"><h2>${esc(m.nume)}</h2><small>${claseText(m.clase)}${counts && counts[m.folder] !== undefined ? ` · ${counts[m.folder] ? `${counts[m.folder]} ${counts[m.folder] === 1 ? "material" : "materiale"}` : "în pregătire"}` : ""}</small><p>${esc(m.descriere)}</p></span>
         <span class="go" aria-hidden="true">›</span>
@@ -173,7 +188,7 @@ function renderSubject(folder) {
   document.title = `${m.nume} – ${PORTAL.titlu}`;
   $("#app").innerHTML = `
     <header class="sub"><div class="wrap">
-      <a class="back" href="${ROOT}">← Toate disciplinele</a>
+      <a class="back" href="${ROOT}index.html">← Toate disciplinele</a>
       <div class="hrow"><span class="ico big" style="background:${esc(m.culoare)}" aria-hidden="true">${m.icon}</span><div><h1>${esc(m.nume)}</h1>${m.descriere ? `<p>${esc(m.descriere)}</p>` : ""}</div></div>
     </div></header>
     <main><div class="wrap narrow" id="secs"><p class="muted">Se încarcă materialele…</p></div></main>
@@ -184,7 +199,7 @@ function renderSubject(folder) {
     const sec = (title, list, key) => `
       <details class="sec" ${list.length ? "open" : ""} data-k="${key}">
         <summary><span class="st">${title}</span><span class="cnt ${list.length ? "" : "zero"}">${list.length ? `${list.length} ${list.length === 1 ? "material" : "materiale"}` : "încă nimic"}</span></summary>
-        ${list.length ? `<ul class="mats">${list.map(f => `<li><a href="${ROOT}${f.path.split("/").map(encodeURIComponent).join("/")}" data-sha="${f.sha}"><span class="t">${esc(niceName(f.path))}</span><span class="arr" aria-hidden="true">›</span></a></li>`).join("")}</ul>`
+        ${list.length ? `<ul class="mats">${list.map(f => `<li><a href="${ROOT}${f.path.split("/").map(encodeURIComponent).join("/")}" data-sha="${f.sha}"><span class="t">${esc(f.title || niceName(f.path))}</span><span class="arr" aria-hidden="true">›</span></a></li>`).join("")}</ul>`
           : `<p class="none">Nu sunt încă materiale pentru această clasă.</p>`}
       </details>`;
     const named = (m.sectiuni || []).map(([f, t]) => ({ f, t }));
@@ -197,7 +212,9 @@ function renderSubject(folder) {
       || `<div class="empty" style="display:block">Disciplina nu are încă secțiuni.</div>`;
     fillTitles($("#secs"));
   }).catch(() => {
-    $("#secs").innerHTML = `<div class="alert">Nu am putut încărca lista de materiale. Verifică internetul și reîncarcă pagina.</div>`;
+    $("#secs").innerHTML = LOCAL
+      ? `<div class="alert">Nu am găsit lista locală a materialelor. Dă dublu-clic pe <b>actualizeaza-lista-locala.bat</b> (în folderul principal al portalului), apoi reîncarcă pagina.</div>`
+      : `<div class="alert">Nu am putut încărca lista de materiale. Verifică internetul și reîncarcă pagina.</div>`;
   });
 }
 

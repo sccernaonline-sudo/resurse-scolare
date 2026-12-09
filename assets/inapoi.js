@@ -10,7 +10,8 @@
   const root = new URL(me.src, location.href).href.replace(/assets\/inapoi\.js.*$/, "");
   const rel = location.href.split(/[?#]/)[0].slice(root.length);
   const disc = rel.split("/")[0];
-  const href = root + (disc && rel.includes("/") ? disc + "/" : "");
+  /* „index.html” scris explicit: deschis din fișier (file://), un folder ar arăta doar lista de fișiere */
+  const href = root + (disc && rel.includes("/") ? disc + "/" : "") + "index.html";
   const label = me.dataset.text || "Înapoi la portal";
 
   /* poziția: implicit dreapta jos ("dj"); data-pos="sus" → dreapta sus; data-pos="jos" → stânga jos */
